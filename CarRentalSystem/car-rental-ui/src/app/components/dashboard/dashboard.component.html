@@ -1,0 +1,70 @@
+<div class="fade-in">
+    <!-- Welcome Header -->
+    <div class="p-5 mb-5 rounded-4 shadow-sm border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);">
+        <div class="position-absolute top-0 end-0 p-4 opacity-10">
+            <i class="bi bi-car-front-fill" style="font-size: 10rem;"></i>
+        </div>
+        <div class="container-fluid py-3 text-white position-relative">
+            <h1 class="display-4 fw-bold mb-3">Welcome, {{ (authService.currentUser$ | async)?.name || 'Guest' }}!</h1>
+            <p class="fs-5 opacity-75 mb-4">Experience the ultimate car rental management platform.</p>
+            <div class="d-flex gap-3 mt-2">
+                <a routerLink="/cars" class="btn btn-light btn-lg rounded-pill px-5 shadow-sm text-primary fw-bold">
+                    <i class="bi bi-search me-2"></i>Explore Fleet
+                </a>
+                <a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="btn btn-outline-light btn-lg rounded-pill px-5">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats/Actions -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm p-3">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 p-4 rounded-4 me-4">
+                        <i class="bi bi-car-front text-primary fs-1"></i>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ stats.cars }}</h3>
+                        <p class="text-muted mb-3">Vehicles Available</p>
+                        <a routerLink="/cars" class="btn btn-link p-0 text-primary text-decoration-none fw-semibold">
+                            View All Cars <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm p-3">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 p-4 rounded-4 me-4">
+                        <i class="bi bi-journal-check text-success fs-1"></i>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ stats.bookings }}</h3>
+                        <p class="text-muted mb-3">Your Bookings</p>
+                        <a routerLink="/bookings" class="btn btn-link p-0 text-success text-decoration-none fw-semibold">
+                            Manage Bookings <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section Shortcut -->
+    <div *ngIf="authService.isAdmin()" class="card border-0 bg-dark text-white p-4 shadow-lg rounded-4">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h4 class="fw-bold mb-1"><i class="bi bi-shield-check me-2"></i>Administrator Panel</h4>
+                <p class="mb-0 opacity-75">You have full control over the fleet and customers.</p>
+            </div>
+            <div class="btn-group">
+                <a routerLink="/cars" class="btn btn-outline-light rounded-pill px-4 me-2">Manage Fleet</a>
+                <a routerLink="/bookings" class="btn btn-light rounded-pill px-4">All Bookings</a>
+            </div>
+        </div>
+    </div>
+</div>

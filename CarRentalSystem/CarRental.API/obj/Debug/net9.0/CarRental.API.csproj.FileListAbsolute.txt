@@ -1,0 +1,8 @@
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.csproj.AssemblyReference.cache
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\rpswa.dswa.cache.json
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.GeneratedMSBuildEditorConfig.editorconfig
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.AssemblyInfoInputs.cache
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.AssemblyInfo.cs
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.csproj.CoreCompileInputs.cache
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.MvcApplicationPartsAssemblyInfo.cs
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net9.0\CarRental.API.MvcApplicationPartsAssemblyInfo.cache

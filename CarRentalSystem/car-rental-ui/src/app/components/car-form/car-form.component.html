@@ -1,0 +1,75 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4 text-center border-0">
+                    <i class="bi bi-car-front fs-1 mb-2"></i>
+                    <h3 class="fw-bold mb-0">{{ isEdit ? 'Update Vehicle' : 'Add New Vehicle' }}</h3>
+                    <p class="text-white-50 small mb-0">Fill in the details below to manage your fleet</p>
+                </div>
+                <div class="card-body p-4 bg-light">
+                    <form #carForm="ngForm" (ngSubmit)="save()" class="needs-validation">
+                        <div class="row g-4">
+                            <!-- Make -->
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase text-muted">Make</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-building"></i></span>
+                                    <input type="text" name="make" [(ngModel)]="car.make" class="form-control border-start-0" placeholder="e.g. Toyota" required #make="ngModel" [class.is-invalid]="make.touched && make.invalid">
+                                </div>
+                            </div>
+
+                            <!-- Model -->
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase text-muted">Model</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-info-circle"></i></span>
+                                    <input type="text" name="model" [(ngModel)]="car.model" class="form-control border-start-0" placeholder="e.g. Corolla" required #model="ngModel" [class.is-invalid]="model.touched && model.invalid">
+                                </div>
+                            </div>
+
+                            <!-- Year -->
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase text-muted">Year</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar3"></i></span>
+                                    <input type="number" name="year" [(ngModel)]="car.year" class="form-control border-start-0" required #year="ngModel" [class.is-invalid]="year.touched && year.invalid">
+                                </div>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase text-muted">Price Per Day</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-currency-dollar"></i></span>
+                                    <input type="number" name="price" [(ngModel)]="car.pricePerDay" class="form-control border-start-0" placeholder="0.00" required #price="ngModel" [class.is-invalid]="price.touched && price.invalid">
+                                </div>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-12">
+                                <div class="p-3 bg-white rounded-3 border">
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="statusSwitch" name="isAvailable" [(ngModel)]="car.isAvailable">
+                                        <label class="form-check-label fw-bold" for="statusSwitch">Available for Booking</label>
+                                        <div class="small text-muted">Toggle this to hide or show the car in the public list</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill" [disabled]="carForm.invalid">
+                                <i class="bi bi-check2-circle me-2"></i>{{ isEdit ? 'Update Vehicle' : 'Save Vehicle' }}
+                            </button>
+                            <button type="button" class="btn btn-link text-decoration-none text-muted" (click)="router.navigate(['/cars'])">
+                                Cancel and Return
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
