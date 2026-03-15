@@ -137,3 +137,4 @@ E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net8.0\refint\CarRent
 E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net8.0\CarRental.API.pdb
 E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net8.0\CarRental.API.genruntimeconfig.cache
 E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net8.0\ref\CarRental.API.dll
+E:\Projects\.NET\s\CarRentalSystem\CarRental.API\obj\Debug\net8.0\CarRental.API.sourcelink.json

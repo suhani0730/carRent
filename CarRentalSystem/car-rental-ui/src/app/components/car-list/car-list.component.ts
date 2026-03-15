@@ -56,7 +56,7 @@ export class CarListComponent implements OnInit {
 
     this.bookingService.createBooking(request).subscribe({
       next: () => {
-        alert('Booking successful');
+        alert('Booking request sent. Status: Pending Admin Approval');
         this.loadCars();
       },
       error: () => alert('Booking failed')

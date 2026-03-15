@@ -1,0 +1,45 @@
+<div class="container py-5">
+    <div class="header mb-5">
+        <h2 class="display-6 fw-bold">Pending Approvals</h2>
+        <p class="text-muted">Review and approve car listings from users.</p>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && pendingCars.length === 0" class="empty-state text-center py-5 bg-white rounded-4 shadow-sm">
+        <div class="fs-1 mb-3">✅</div>
+        <h4>No Pending Requests</h4>
+        <p class="text-muted">All caught up! There are no car listings awaiting approval.</p>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading && pendingCars.length > 0">
+        <div class="col-md-6 col-lg-4" *ngFor="let car of pendingCars">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">{{ car.make }} {{ car.model }}</h5>
+                            <span class="badge bg-light text-dark">{{ car.year }}</span>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-primary fw-bold">${{ car.pricePerDay }}/day</div>
+                        </div>
+                    </div>
+                    
+                    <div class="actions d-flex gap-2">
+                        <button (click)="approve(car.id)" class="btn btn-success flex-grow-1 rounded-3">
+                            Approve
+                        </button>
+                        <button (click)="reject(car.id)" class="btn btn-outline-danger flex-grow-1 rounded-3">
+                            Reject
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

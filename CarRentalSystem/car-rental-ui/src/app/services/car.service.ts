@@ -28,4 +28,20 @@ export class CarService {
   deleteCar(id: number) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+
+  getPendingCars() {
+    return this.http.get<Car[]>(`${this.apiUrl}/pending`);
+  }
+
+  approveCar(id: number) {
+    return this.http.post(`${this.apiUrl}/${id}/approve`, {});
+  }
+
+  rejectCar(id: number) {
+    return this.http.post(`${this.apiUrl}/${id}/reject`, {});
+  }
+
+  getMyCars() {
+    return this.http.get<Car[]>(`${this.apiUrl}/my-cars`);
+  }
 }

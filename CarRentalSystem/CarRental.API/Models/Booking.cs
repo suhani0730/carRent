@@ -12,6 +12,6 @@ namespace CarRental.API.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public decimal TotalPrice { get; set; }
-        public string Status { get; set; } = "Active"; // Active, Cancelled
+        public string Status { get; set; } = "Pending Approval"; // Pending Approval, Approved, Rejected, Cancelled
     }
 }

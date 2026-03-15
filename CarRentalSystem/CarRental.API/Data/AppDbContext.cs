@@ -16,6 +16,13 @@ namespace CarRental.API.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            // Car-User Relationship
+            modelBuilder.Entity<Car>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(c => c.OwnerId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             // Seed Admin User
             modelBuilder.Entity<User>().HasData(new User
             {

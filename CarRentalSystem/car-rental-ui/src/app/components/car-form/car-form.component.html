@@ -4,8 +4,18 @@
             <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
                 <div class="card-header bg-dark text-white p-4 text-center border-0">
                     <i class="bi bi-car-front fs-1 mb-2"></i>
-                    <h3 class="fw-bold mb-0">{{ isEdit ? 'Update Vehicle' : 'Add New Vehicle' }}</h3>
-                    <p class="text-white-50 small mb-0">Fill in the details below to manage your fleet</p>
+                    <h3 class="fw-bold mb-0">{{ isEdit ? 'Update Your Car' : 'List Your Car' }}</h3>
+                    <p class="text-white-50 small mb-0">{{ isEdit ? 'Update details of your vehicle.' : 'Fill in the details to list your car for rent.' }}</p>
+
+    <!-- Success Message Overlay -->
+    <div *ngIf="showSuccess" class="success-overlay">
+        <div class="success-card">
+            <div class="success-icon">✨</div>
+            <h3 class="text-dark">Listing Submitted!</h3>
+            <p class="text-muted">Your car has been submitted for review. An administrator will approve it shortly.</p>
+            <p class="text-primary fw-bold">Redirecting to dashboard...</p>
+        </div>
+    </div>
                 </div>
                 <div class="card-body p-4 bg-light">
                     <form #carForm="ngForm" (ngSubmit)="save()" class="needs-validation">

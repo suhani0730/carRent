@@ -17,5 +17,8 @@ namespace CarRental.API.Models
         public string Description { get; set; } = string.Empty;
 
         public bool IsAvailable { get; set; } = true;
+
+        public int? OwnerId { get; set; }
+        public string Status { get; set; } = "Approved"; // Pending, Approved, Rejected
     }
-} 
+}

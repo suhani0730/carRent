@@ -3,6 +3,7 @@ using CarRental.API.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace CarRental.API.Controllers
 {
@@ -20,7 +21,9 @@ namespace CarRental.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetCars()
         {
-            var cars = await _context.Cars.ToListAsync();
+            var cars = await _context.Cars
+                .Where(c => c.Status == "Approved")
+                .ToListAsync();
             return Ok(cars);
         }
 
@@ -33,9 +36,25 @@ namespace CarRental.API.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         public async Task<IActionResult> AddCar(Car car)
         {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                car.OwnerId = userId;
+            }
+
+            if (User.IsInRole("Admin"))
+            {
+                car.Status = "Approved";
+            }
+            else
+            {
+                car.Status = "Pending";
+                car.IsAvailable = false;
+            }
+
             _context.Cars.Add(car);
             await _context.SaveChangesAsync();
             return CreatedAtAction(nameof(GetCar), new { id = car.Id }, car);
@@ -53,6 +72,7 @@ namespace CarRental.API.Controllers
             car.Year = carDetails.Year;
             car.PricePerDay = carDetails.PricePerDay;
             car.IsAvailable = carDetails.IsAvailable;
+            car.Status = carDetails.Status; // Admin can update status
 
             await _context.SaveChangesAsync();
             return NoContent();

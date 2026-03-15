@@ -18,6 +18,8 @@ export interface Car {
     year: number;
     pricePerDay: number;
     isAvailable: boolean;
+    status?: string; // Pending, Approved, Rejected
+    ownerId?: number;
 }
 
 export interface Booking {

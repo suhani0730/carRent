@@ -76,13 +76,22 @@ namespace CarRental.API.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("OwnerId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<decimal>("PricePerDay")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Year")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("Cars");
                 });
@@ -119,7 +128,7 @@ namespace CarRental.API.Migrations
                             Id = 1,
                             Email = "admin@admin.com",
                             Name = "Admin",
-                            PasswordHash = "$2a$11$bYq8jx4zZSSPmmMWYFzHxuhz8jwCHVNgkh0E3nJJnOOr8whipNtU.",
+                            PasswordHash = "$2a$11$j6dq.9.cwXSQ/jP9PYf5yukbZBYOgKwXrweWDjbXQAbQq1iRgGebS",
                             Role = "Admin"
                         });
                 });
@@ -141,6 +150,14 @@ namespace CarRental.API.Migrations
                     b.Navigation("Car");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CarRental.API.Models.Car", b =>
+                {
+                    b.HasOne("CarRental.API.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 #pragma warning restore 612, 618
         }

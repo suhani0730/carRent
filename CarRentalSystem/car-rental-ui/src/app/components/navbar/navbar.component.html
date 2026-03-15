@@ -12,10 +12,18 @@
                     <a class="nav-link px-3" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link px-3" routerLink="/cars" routerLinkActive="active">Cars</a>
+                    <a class="nav-link px-3" routerLink="/cars" routerLinkActive="active">Fleet</a>
                 </li>
                 <li class="nav-item" *ngIf="authService.isLoggedIn()">
                     <a class="nav-link px-3" routerLink="/bookings" routerLinkActive="active">My Bookings</a>
+                </li>
+                <li class="nav-item d-flex align-items-center" *ngIf="authService.isAdmin()">
+                    <a class="nav-link px-3 text-warning fw-bold" routerLink="/admin/approvals" routerLinkActive="active">
+                        <i class="bi bi-shield-check me-1"></i>Cars
+                    </a>
+                    <a class="nav-link px-3 text-warning fw-bold" routerLink="/admin/bookings" routerLinkActive="active">
+                        <i class="bi bi-calendar-check me-1"></i>Bookings
+                    </a>
                 </li>
             </ul>
             <div class="d-flex align-items-center">
